@@ -48,7 +48,7 @@ node scripts/build-example.js # regenerate examples/showcase/ (if showcase chang
 | Command | Purpose |
 |---------|---------|
 | `npm run build` | Build core, create-app, cli + bundle template assets |
-| `npm run build:all` | Build all 12 feature packages too |
+| `npm run build:all` | Build all 13 feature packages too |
 | `npm test` | Vitest (core, design-system, dynamic-pages) |
 | `npm run lint` | ESLint via expo |
 | `npm run typecheck` | TypeScript `--noEmit` |

@@ -25,6 +25,17 @@ Feature packages are composable modules that can be added to any Coderooz projec
 - Token management and session persistence
 - Pluggable auth providers
 
+### API (`@coderooz/feature-api`)
+
+- Unified Axios client with GET/POST/PUT/PATCH/DELETE, query params, and cancellation
+- Environment-driven configuration (`EXPO_PUBLIC_API_URL`, timeout, retries, logging)
+- Normalized error handling (`ApiError`) for timeouts, network failures, HTTP statuses, and cancellation
+- Auth extension point — plug in any token provider via `setAuthTokenProvider`
+- Connectivity detection (`useNetworkStatus`) backed by NetInfo
+- Request utilities: query builder, client-side pagination, multipart upload, file download
+- Data-fetching hooks: `useApiRequest`, `usePaginatedQuery`
+- JSONPlaceholder-backed example services and a demo screen
+
 ### Biometrics (`@coderooz/feature-biometrics`)
 
 - Biometric authentication (fingerprint, Face ID)

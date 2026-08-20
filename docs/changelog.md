@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- `@coderooz/feature-api` — online API / server connection feature package:
+  unified Axios client, environment-driven config, normalized error handling,
+  auth extension point, connectivity detection, request utilities, data-fetching
+  hooks, and a JSONPlaceholder-backed demo screen
+- `docs/api-integration.md` rewritten as the full API integration guide
+
 ## 1.0.4
 
 ### Added

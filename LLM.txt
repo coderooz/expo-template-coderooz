@@ -16,7 +16,7 @@ use each feature, and the conventions to follow. Read it before writing code.
 
 A production-ready **Expo (Managed) starter** written in **TypeScript (strict)** with
 **NativeWind (Tailwind CSS)** and **React Navigation**. It is a template package plus a
-system of **12 composable feature packages** that can be woven into a project via the
+system of **13 composable feature packages** that can be woven into a project via the
 Coderooz CLI. A project scaffolded from this template is a **standalone Expo app** —
 not a monorepo.
 
@@ -48,10 +48,11 @@ Selecting a feature pulls in its `requires` automatically. `dynamic-pages` also 
 
 ---
 
-## Feature Packages (12)
+## Feature Packages (13)
 
 | Feature | Package | Requires | Provides |
 |---------|---------|----------|----------|
+| API | `@coderooz/feature-api` | — | api-client, networking, connectivity, error-handling, request-utils |
 | Auth | `@coderooz/feature-auth` | — | token mgmt, sessions, secure storage (`expo-secure-store`) |
 | Biometrics | `@coderooz/feature-biometrics` | — | fingerprint / Face ID |
 | Camera | `@coderooz/feature-camera` | — | capture, gallery picker, permissions |
@@ -80,6 +81,7 @@ After scaffolding, the project looks like this:
 src/
 ├── components/     # Reusable UI components (base + feature-woven)
 ├── context/        # React context providers (Alert, App, Theme, Toast, User, PageEngine)
+├── config/         # App configuration (e.g. api.ts from feature-api)
 ├── hooks/          # Custom hooks
 ├── lib/            # Utilities (utils, storage, fetchData, connectDb)
 ├── navigation/     # Route configs (App, Auth, OnBoarding, Splash)
@@ -98,6 +100,7 @@ src/
 | Alias | Maps to |
 |-------|---------|
 | `@/components/*` | `src/components/*` |
+| `@/config/*` | `src/config/*` |
 | `@/lib/*` | `src/lib/*` |
 | `@/screens/*` | `src/screens/*` |
 | `@/context/*` | `src/context/*` |
@@ -140,6 +143,9 @@ Feature-woven code lives under `src/services/` and `src/components/`. Examples:
   version-tracker; render config-driven pages via the page engine.
 - **Auth:** `src/services/auth/` — token management + session persistence via
   `expo-secure-store`.
+- **API:** `src/config/api.ts` (env-driven `ApiConfig`) + `src/lib/api/` — Axios
+  client, `ApiError` handling, multipart upload/download; hooks `useApiRequest`,
+  `usePaginatedQuery`, `useNetworkStatus`.
 - **Icons:** `src/services/icons/` — typed icon registry; use `IconButton` components.
 - **Design system:** `src/theme/tokens.ts` (spacing, typography, radius, shadows),
   `src/theme/color-schemes.ts` (light/dark/high-contrast), primitives in `src/primitives/`.
@@ -150,7 +156,8 @@ app.json plugins, navigation groups, services, post-install).
 ### Environment variables
 
 `.env.example` ships template placeholders. Real values go in a gitignored `.env`.
-Expo public vars are prefixed `EXPO_PUBLIC_` (e.g. `EXPO_PUBLIC_AUTH_TOKEN_KEY`).
+Expo public vars are prefixed `EXPO_PUBLIC_` (e.g. `EXPO_PUBLIC_API_URL`,
+`EXPO_PUBLIC_AUTH_TOKEN_KEY`).
 
 ---
 

@@ -1,0 +1,27 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "description": "Production-ready networking foundation: typed API client (axios), centralized config, auth token hook, unified error handling, connectivity detection, and request utilities",
+  "hooks": {
+    "env": {
+      "EXPO_PUBLIC_API_URL": "http://localhost:3000/api",
+      "EXPO_PUBLIC_API_TIMEOUT": "30000",
+      "EXPO_PUBLIC_API_RETRY_ATTEMPTS": "2",
+      "EXPO_PUBLIC_API_ENABLE_LOGGING": "false"
+    },
+    "config": [
+      {
+        "file": "tsconfig.json",
+        "path": "compilerOptions.paths.@/config/*",
+        "value": ["src/config/*"],
+        "type": "set"
+      }
+    ]
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "@react-native-community/netinfo": "11.4.1",
+    "expo-file-system": "~19.0.23"
+  },
+  "provides": ["api-client", "networking", "connectivity", "error-handling", "request-utils"]
+}

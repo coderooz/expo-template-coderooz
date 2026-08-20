@@ -1,0 +1,23 @@
+{
+  "name": "@coderooz/feature-api",
+  "version": "1.0.0",
+  "description": "Production-ready networking foundation for Coderooz Expo projects: typed API client, centralized config, auth token hook, unified error handling, connectivity detection, and request utilities",
+  "license": "MIT",
+  "author": "Coderooz (https://github.com/coderooz)",
+  "files": ["coderooz.json", "template"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coderooz/expo-template-coderooz.git"
+  },
+  "bugs": {
+    "url": "https://github.com/coderooz/expo-template-coderooz/issues"
+  },
+  "homepage": "https://coderooz.github.io/expo-template-coderooz/",
+  "keywords": ["expo", "coderooz", "api", "axios", "networking", "react-native", "rest", "graphql"],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

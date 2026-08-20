@@ -18,7 +18,7 @@ npx create-expo-app my-app --template expo-template-coderooz
 Or with the Coderooz CLI to add features:
 
 ```sh
-npx @coderooz/cli create my-app --with sqlite,camera
+npx @coderooz/cli create my-app --with sqlite,camera,api
 ```
 
 ---
@@ -28,7 +28,7 @@ npx @coderooz/cli create my-app --with sqlite,camera
 | Layer | Description |
 |-------|-------------|
 | Expo Template | Base project with TypeScript, NativeWind, navigation, theme |
-| Feature Packages | 12 composable modules (`sqlite`, `camera`, `notifs`, `dynamic-pages`, ...) |
+| Feature Packages | 13 composable modules (`sqlite`, `camera`, `notifs`, `dynamic-pages`, ...) |
 | CLI Tool | Interactive scaffolding with `npx @coderooz/cli` (create / add / list / update) |
 | AI Governance | `AGENTS.md` + `GOVERNANCE.md` ship in every scaffolded project |
 | Showcase | `examples/showcase/` — a runnable app demonstrating 8 composable feature packages |
@@ -43,7 +43,7 @@ expo-template-coderooz/
 │   ├── core/              # Types, manifest validation, config merge, hooks engine
 │   ├── create-app/        # Scaffold + weave orchestration
 │   ├── cli/               # Commander-based CLI (create, add, list, update)
-│   └── feature-*/         # 12 composable feature packages
+│   └── feature-*/         # 13 composable feature packages
 ├── docs/                  # Jekyll-based documentation site
 ├── scripts/               # Build + release validation tooling
 └── .github/               # CI/CD, issue templates, community files

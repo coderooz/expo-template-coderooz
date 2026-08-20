@@ -1,6 +1,6 @@
 # Branching Strategy — expo-template-coderooz
 
-Tailored for the architecture of this monorepo: a template package + 12 composable
+Tailored for the architecture of this monorepo: a template package + 13 composable
 feature packages + CLI + a generated docs site + generated example apps.
 
 **Guiding principle:** everything that is *source* lives on `main`. Everything that is
@@ -28,7 +28,7 @@ branch or is produced by CI. Long-lived branches are never created for feature s
 The single source of truth. Contains:
 
 - Base template (`App.tsx`, `src/`, `app.json`, `package.json`, …)
-- All 12 feature packages (`packages/feature-*`)
+- All 13 feature packages (`packages/feature-*`)
 - Tooling (`packages/core`, `packages/create-app`, `packages/cli`, `scripts/`)
 - Docs site source (`docs/`)
 - AI context files (`AGENTS.md`, `GOVERNANCE.md`, `LLM.txt`)

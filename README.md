@@ -68,7 +68,7 @@ npx @coderooz/cli list                   # list available features
 │   ├── core/              # Types, manifest validation, config merge, hooks engine
 │   ├── create-app/        # Scaffold + weave orchestration
 │   ├── cli/               # Commander-based CLI
-│   └── feature-*/         # 12 composable feature packages
+│   └── feature-*/         # 13 composable feature packages
 ├── docs/                  # Jekyll documentation site (GitHub Pages)
 ├── scripts/               # Build + release validation tooling
 ├── .github/               # CI/CD, issue templates, community files
@@ -85,10 +85,11 @@ npx @coderooz/cli list                   # list available features
 
 ---
 
-## 🧩 Feature Packages (12)
+## 🧩 Feature Packages (13)
 
 | Feature | Package | Requires | Provides |
 |---------|---------|----------|----------|
+| API | `@coderooz/feature-api` | — | api-client, networking, connectivity, error-handling, request-utils |
 | Auth | `@coderooz/feature-auth` | — | token mgmt, sessions |
 | Biometrics | `@coderooz/feature-biometrics` | — | fingerprint / Face ID |
 | Camera | `@coderooz/feature-camera` | — | capture, picker, permissions |
@@ -113,7 +114,7 @@ git clone https://github.com/coderooz/expo-template-coderooz
 cd expo-template-coderooz
 npm install
 npm run build          # Build core, create-app, cli
-npm run build:all      # Validate all 12 feature packages
+npm run build:all      # Validate all 13 feature packages
 npm test               # Unit tests (core, design-system, dynamic-pages)
 npm run lint           # ESLint via expo
 npm run typecheck      # TypeScript --noEmit
@@ -136,7 +137,7 @@ npm run build:all
 |--------|------|
 | ✔️ | Base TypeScript + NativeWind |
 | ✔️ | Drawer/stack/tab navigation |
-| ✔️ | 12 composable feature packages |
+| ✔️ | 13 composable feature packages |
 | ✔️ | Interactive CLI (create, add, list, update) |
 | ✔️ | All packages published to npm |
 | ✔️ | Example showcase app (`examples/showcase`) |

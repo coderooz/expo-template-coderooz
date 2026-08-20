@@ -2,7 +2,7 @@
 
 `examples/showcase/` is a **runnable Expo app** that demonstrates a curated set of
 feature packages working together in one project. It is the definitive reference for
-how features compose. The showcase weaves 8 of the 12 features:
+how features compose. The showcase weaves 8 of the 13 features:
 
 - **Design System** — tokens, color schemes, light/dark/high-contrast themes
 - **UI Components** — buttons, inputs, cards, sheets, dialogs, layouts
@@ -17,7 +17,7 @@ how features compose. The showcase weaves 8 of the 12 features:
 
 The showcase is generated from the base template plus an overlay
 (`scripts/showcase-overlay/`) that configures the feature packages above. The remaining
-feature packages (camera, biometrics, messages, clerk) are not included in the showcase
+feature packages (camera, biometrics, messages, clerk, api) are not included in the showcase
 but can be added to any project via `npx @coderooz/cli add camera`.
 
 ## Important

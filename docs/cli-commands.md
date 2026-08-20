@@ -34,7 +34,7 @@ Examples:
 ```sh
 coderooz create my-app
 coderooz create my-app --with sqlite
-coderooz create my-app --with sqlite,camera,notifs
+coderooz create my-app --with sqlite,camera,notifs,api
 ```
 
 ### `add`
@@ -54,7 +54,7 @@ Examples:
 ```sh
 cd my-app
 coderooz add camera
-coderooz add camera,notifs,sqlite
+coderooz add camera,notifs,sqlite,api
 coderooz add dynamic-pages    # also installs design-system, components, sqlite
 ```
 
@@ -109,6 +109,7 @@ coderooz update -p /path/to/project -m update      # specify project
 
 | Feature | Package | Description |
 |---------|---------|-------------|
+| `api` | `@coderooz/feature-api` | Online API client, errors, connectivity, hooks |
 | `auth` | `@coderooz/feature-auth` | Authentication with token management |
 | `biometrics` | `@coderooz/feature-biometrics` | Fingerprint / Face ID auth |
 | `camera` | `@coderooz/feature-camera` | Camera capture & image picker |

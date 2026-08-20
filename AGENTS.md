@@ -32,8 +32,8 @@ used three ways:
 | Use case | Command |
 |----------|---------|
 | Scaffold directly (no features) | `npx create-expo-app my-app --template expo-template-coderooz` |
-| Scaffold with features (CLI) | `npx @coderooz/cli create my-app --with sqlite,camera,notifs` |
-| Add features to an existing app | `npx @coderooz/cli add camera,notifs` |
+| Scaffold with features (CLI) | `npx @coderooz/cli create my-app --with sqlite,camera,notifs,api` |
+| Add features to an existing app | `npx @coderooz/cli add camera,notifs,api` |
 
 A generated project is a **standalone Expo app** (not a monorepo). Feature packages are
 "woven" into it: their `template/` files are copied in, `package.json` deps are merged,
@@ -49,7 +49,7 @@ A generated project is a **standalone Expo app** (not a monorepo). Feature packa
 │   ├── core/              # Types, manifest validation, config merge, hooks engine
 │   ├── create-app/        # Scaffold + weave orchestration (+ public/template, public/features)
 │   ├── cli/               # Commander-based CLI (create, add, list, update)
-│   └── feature-*/         # 12 composable feature packages
+│   └── feature-*/         # 13 composable feature packages
 ├── docs/                  # Jekyll documentation site (GitHub Pages)
 ├── scripts/               # Build + release validation tooling
 │   └── showcase-overlay/  # Source for the showcase example
@@ -67,7 +67,7 @@ A generated project is a **standalone Expo app** (not a monorepo). Feature packa
 | `@coderooz/core` | Zod-validated feature manifests, config merge, template copier, dependency merger, hooks engine, reconcile engine |
 | `@coderooz/create-app` | Scaffold orchestration, multi-feature weaving, update/reconcile modes |
 | `@coderooz/cli` | Commander CLI: `create`, `add`, `list`, `update` |
-| `@coderooz/feature-*` | 12 composable feature packages (see table below) |
+| `@coderooz/feature-*` | 13 composable feature packages (see table below) |
 
 Each feature package has a `coderooz.json` manifest and a `template/` directory. The
 manifest declares `requires`, `provides`, `hooks` (providers, navigation, env, config,
@@ -79,10 +79,11 @@ from the root package files + feature packages. Never edit files under
 
 ---
 
-## Feature Packages (12)
+## Feature Packages (13)
 
 | Feature | Package | Requires | Provides |
 |---------|---------|----------|----------|
+| API | `@coderooz/feature-api` | — | api-client, networking, connectivity, error-handling, request-utils |
 | Auth | `@coderooz/feature-auth` | — | token mgmt, sessions, secure storage |
 | Biometrics | `@coderooz/feature-biometrics` | — | fingerprint / Face ID |
 | Camera | `@coderooz/feature-camera` | — | capture, picker, permissions |
@@ -109,6 +110,7 @@ A scaffolded project looks like this:
 src/
 ├── components/     # Reusable UI components (base + feature-woven)
 ├── context/        # React context providers (Alert, App, Theme, Toast, User, PageEngine)
+├── config/         # App configuration (e.g. api.ts from feature-api)
 ├── hooks/          # Custom hooks
 ├── lib/            # Utilities (utils, storage, fetchData, connectDb)
 ├── navigation/     # Route configs (App, Auth, OnBoarding, Splash)
@@ -127,6 +129,7 @@ All `@/` imports resolve to `src/`:
 | Alias | Maps to |
 |-------|---------|
 | `@/components/*` | `src/components/*` |
+| `@/config/*` | `src/config/*` |
 | `@/lib/*` | `src/lib/*` |
 | `@/screens/*` | `src/screens/*` |
 | `@/context/*` | `src/context/*` |
@@ -151,7 +154,7 @@ apps on top of this template.
 ## CLI Usage
 
 ```bash
-npx @coderooz/cli create <name> [--with sqlite,camera,notifs]
+npx @coderooz/cli create <name> [--with sqlite,camera,notifs,api]
 npx @coderooz/cli add <feature>            # comma-separated works
 npx @coderooz/cli update [-m add-missing|replace|update]
 npx @coderooz/cli list                     # list available features
@@ -184,7 +187,7 @@ npx @coderooz/cli list                     # list available features
 | Command | What it does |
 |---------|--------------|
 | `npm run build` | Build core, create-app, cli + bundle template assets |
-| `npm run build:all` | Build all 12 feature packages too |
+| `npm run build:all` | Build all 13 feature packages too |
 | `npm test` | Vitest (core, feature-design-system, feature-dynamic-pages) |
 | `npm run lint` | ESLint via expo |
 | `npm run typecheck` | TypeScript `--noEmit` |

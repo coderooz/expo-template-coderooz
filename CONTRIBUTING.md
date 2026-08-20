@@ -32,7 +32,7 @@ Run the full validation suite:
 
 ```bash
 npm run build       # build core, create-app, cli + bundle assets
-npm run build:all   # validate all 12 feature packages
+npm run build:all   # validate all 13 feature packages
 npm test            # unit tests (core, design-system, dynamic-pages)
 npm run lint        # ESLint via expo
 npm run typecheck   # TypeScript --noEmit

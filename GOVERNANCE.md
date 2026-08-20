@@ -94,7 +94,7 @@ Before finishing any task, run (from repository root):
 | `npm run typecheck` | TypeScript `--noEmit` |
 | `npm test` | Vitest suite (core, design-system, dynamic-pages) |
 | `npm run build` | Build core/create-app/cli + bundle template |
-| `npm run build:all` | Also build all 12 feature packages |
+| `npm run build:all` | Also build all 13 feature packages |
 
 If you changed the showcase, additionally run in `examples/showcase/`:
 

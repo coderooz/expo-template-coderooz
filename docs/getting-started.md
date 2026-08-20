@@ -13,7 +13,7 @@ npm start
 ### Using the CLI (recommended for features)
 
 ```bash
-npx @coderooz/cli create my-app --with sqlite,camera,notifs
+npx @coderooz/cli create my-app --with sqlite,camera,notifs,api
 cd my-app
 npm start
 ```
@@ -37,9 +37,9 @@ src/
 
 ```bash
 cd my-app
-npx @coderooz/cli add camera,notifs        # comma-separated
-npx @coderooz/cli list                     # see available features
-npx @coderooz/cli update                   # sync missing template files
+npx @coderooz/cli add camera,notifs,api     # comma-separated
+npx @coderooz/cli list                      # see available features
+npx @coderooz/cli update                    # sync missing template files
 ```
 
 Selecting a feature pulls in its dependencies automatically. For example,
