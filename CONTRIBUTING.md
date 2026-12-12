@@ -110,7 +110,7 @@ By contributing, you agree to follow the
 [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md).
 
 Any unacceptable behavior can be reported privately to:
-📧 **[coderooz@outlook.com](mailto:coderooz@outlook.com)**
+📧 **[contact@coderooz.in](mailto:contact@coderooz.in)**
 
 ---
 

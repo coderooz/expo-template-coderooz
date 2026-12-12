@@ -11,9 +11,11 @@ nav:
   - Quick Start: getting-started.md
   - Features: features.md
   - UI Components: ui-components.md
+  - Navigation: navigation.md
   - API: api-integration.md
   - CLI: cli-commands.md
   - AI Governance: ai-governance.md
   - Showcase: showcase.md
   - Branching Strategy: branching-strategy.md
+  - Template Cleanup: template-cleanup.md
   - Changelog: changelog.md

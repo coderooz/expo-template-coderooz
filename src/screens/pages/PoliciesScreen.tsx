@@ -1,3 +1,14 @@
+/**@format
+ * @coderooz
+ * @author (Ranit Saha) <contact@coderooz.in>
+ * @filePath src/screens/pages/PoliciesScreen.tsx
+ * @accessPath @/screens/pages/PoliciesScreen
+ * @description Standard policies screen: privacy, terms, EULA and data security
+ * @created 2026-10-11
+ * @lastModified 2026-10-11
+ * @version 1.0.0
+ */
+
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
@@ -25,7 +36,7 @@ const SECTIONS = [
     key: 'data',
     title: 'Data & Security',
     content:
-      'We implement industry-standard security measures. Data is encrypted in transit and at rest. We do not sell your personal data. For questions, contact us at coderooz@outlook.com.',
+      'We implement industry-standard security measures. Data is encrypted in transit and at rest. We do not sell your personal data. For questions, contact us at contact@coderooz.in.',
   },
 ];
 
@@ -68,7 +79,7 @@ export default function PoliciesScreen() {
         })}
 
         <Text className="mt-4 mb-8 text-center text-xs text-gray-400">
-          Last updated: July 2026
+          Last updated: October 2026
         </Text>
       </ScrollView>
     </SafeAreaView>

@@ -2,7 +2,7 @@
 
 The `api` feature package provides a production-ready networking foundation: a unified
 client, normalized errors, connectivity detection, request utilities, and
-data-fetching hooks. Add it to your project with:
+data-fetching hooks. Add it to your project with (⏳ CLI not yet published to npm):
 
 ```sh
 npx @coderooz/cli add api
@@ -213,8 +213,10 @@ export const todoService = {
 ```
 
 The feature ships working examples in `src/services/example/` (`todoService`,
-`userService`) and a reference screen at `src/screens/ApiDemoScreen.tsx` — register
-it in `src/navigation/AppNavigation.tsx` to try it live against JSONPlaceholder.
+`userService`) and a reference screen at `src/screens/ApiDemoScreen.tsx`. Screens in
+`src/screens/` are auto-registered in the App stack, so run `npm run nav:sync` (or
+`npm start`) and the route `ApiDemo` is available — no navigation edits needed
+(see [Navigation](navigation.md)).
 
 ## Environment Variables
 

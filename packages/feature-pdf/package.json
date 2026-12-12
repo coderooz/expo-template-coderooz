@@ -1,0 +1,35 @@
+{
+  "name": "@coderooz/feature-pdf",
+  "version": "1.0.4",
+  "description": "PDF generation, view capture, printing, and file sharing for Coderooz Expo projects",
+  "license": "MIT",
+  "author": "Coderooz (https://github.com/coderooz)",
+  "files": [
+    "coderooz.json",
+    "template"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coderooz/expo-template-coderooz.git"
+  },
+  "bugs": {
+    "url": "https://github.com/coderooz/expo-template-coderooz/issues"
+  },
+  "homepage": "https://coderooz.github.io/expo-template-coderooz/",
+  "keywords": [
+    "expo",
+    "coderooz",
+    "pdf",
+    "print",
+    "sharing",
+    "view-shot",
+    "react-native"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://npm.pkg.github.com"
+  }
+}

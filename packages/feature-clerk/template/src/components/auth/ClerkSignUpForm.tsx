@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ActivityIndicator } from 'react-native';
-import { useSignUp } from '@clerk/expo';
+import { useSignUp, isClerkAPIResponseError } from '@clerk/expo';
 
 export function SignUpForm() {
   const { signUp, errors, fetchStatus } = useSignUp();
@@ -21,8 +21,10 @@ export function SignUpForm() {
 
     if (error) {
       const errs: Record<string, string> = {};
-      for (const e of error.errors ?? []) {
-        if (e.meta?.paramName) errs[e.meta.paramName] = e.longMessage ?? e.message;
+      if (isClerkAPIResponseError(error)) {
+        for (const e of error.errors) {
+          if (e.meta?.paramName) errs[e.meta.paramName] = e.longMessage ?? e.message;
+        }
       }
       setFieldErrors(errs);
       return;
@@ -30,7 +32,8 @@ export function SignUpForm() {
 
     const { error: sendError } = await signUp.verifications.sendEmailCode();
     if (sendError) {
-      setFieldErrors({ code: sendError.errors?.[0]?.longMessage ?? 'Failed to send code' });
+      const sendErrorMessage = isClerkAPIResponseError(sendError) ? sendError.errors[0]?.longMessage : undefined;
+      setFieldErrors({ code: sendErrorMessage ?? 'Failed to send code' });
       return;
     }
 
@@ -40,7 +43,8 @@ export function SignUpForm() {
   const handleVerifyCode = async () => {
     const { error: verifyError } = await signUp.verifications.verifyEmailCode({ code });
     if (verifyError) {
-      setFieldErrors({ code: verifyError.errors?.[0]?.longMessage ?? 'Invalid code' });
+      const verifyErrorMessage = isClerkAPIResponseError(verifyError) ? verifyError.errors[0]?.longMessage : undefined;
+      setFieldErrors({ code: verifyErrorMessage ?? 'Invalid code' });
       return;
     }
 

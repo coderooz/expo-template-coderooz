@@ -15,11 +15,18 @@ A production-ready **Expo** starter with **TypeScript**, **NativeWind** (Tailwin
 npx create-expo-app my-app --template expo-template-coderooz
 ```
 
-Or with the Coderooz CLI to add features:
+> **Note (tested):** Using the GitHub URL
+> (`--template https://github.com/coderooz/expo-template-coderooz`) copies the **entire
+> monorepo** (`packages/`, `docs/`, `examples/`) into your project. Use the npm template
+> above to scaffold a clean application.
 
-```sh
-npx @coderooz/cli create my-app --with sqlite,camera,api
-```
+> **Package status:** Only `expo-template-coderooz` is published to npm (latest **v1.0.3**).
+> The `@coderooz/cli` and `@coderooz/feature-*` packages are **in development and not yet
+> on npm**. The CLI commands below are planned, not runnable today.
+>
+> ```sh
+> npx @coderooz/cli create my-app --with sqlite,camera,api   # ⏳ planned
+> ```
 
 ---
 
@@ -29,7 +36,7 @@ npx @coderooz/cli create my-app --with sqlite,camera,api
 |-------|-------------|
 | Expo Template | Base project with TypeScript, NativeWind, navigation, theme |
 | Feature Packages | 13 composable modules (`sqlite`, `camera`, `notifs`, `dynamic-pages`, ...) |
-| CLI Tool | Interactive scaffolding with `npx @coderooz/cli` (create / add / list / update) |
+| CLI Tool | Interactive scaffolding with `npx @coderooz/cli` (create / add / list / update) — ⏳ not yet published |
 | AI Governance | `AGENTS.md` + `GOVERNANCE.md` ship in every scaffolded project |
 | Showcase | `examples/showcase/` — a runnable app demonstrating 8 composable feature packages |
 

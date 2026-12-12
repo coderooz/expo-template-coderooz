@@ -14,9 +14,11 @@
         "type": "plugin"
       }
     ],
-    "app-json": ["expo-sqlite"]
+    "app-json": [
+      "expo-sqlite"
+    ]
   },
   "dependencies": {
-    "expo-sqlite": "~16.0.9"
+    "expo-sqlite": "~57.0.4"
   }
 }

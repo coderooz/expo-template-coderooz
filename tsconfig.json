@@ -9,19 +9,18 @@
     "isolatedModules": true,
     "types": ["nativewind/types"],
     "tsBuildInfoFile": ".tsbuildinfo",
-    "baseUrl": ".",
     "paths": {
-      "@/components/*" : ["src/components/*"],
-      "@/lib/*" : ["src/lib/*"],
-      "@/screens/*" : ["src/screens/*"],
-      "@/context/*" : ["src/context/*"],
-      "@/hooks/*" : ["src/hooks/*"],
-      "@/navigation/*": ["src/navigation/*"],
-      "@/theme/*"     : ["src/theme/*"],
-      "@/services/*"  : ["src/services/*"],
-      "@/primitives/*": ["src/primitives/*"],
-      "@/templates/*" : ["src/templates/*"],
-      "@/data/*"      : ["src/data/*"]
+      "@/components/*" : ["./src/components/*"],
+      "@/lib/*" : ["./src/lib/*"],
+      "@/screens/*" : ["./src/screens/*"],
+      "@/context/*" : ["./src/context/*"],
+      "@/hooks/*" : ["./src/hooks/*"],
+      "@/navigation/*": ["./src/navigation/*"],
+      "@/theme/*"     : ["./src/theme/*"],
+      "@/services/*"  : ["./src/services/*"],
+      "@/primitives/*": ["./src/primitives/*"],
+      "@/templates/*" : ["./src/templates/*"],
+      "@/data/*"      : ["./src/data/*"]
     }
   },
   "exclude": [

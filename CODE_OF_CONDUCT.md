@@ -53,7 +53,7 @@ Representation includes (but is not limited to):
 
 Reports of abusive or unacceptable behavior may be sent to:
 
-📧 **coderooz.dev@gmail.com**
+📧 **contact@coderooz.in**
 
 All complaints will be reviewed promptly and fairly.
 

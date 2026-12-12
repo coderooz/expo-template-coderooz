@@ -3,11 +3,37 @@
 ## Unreleased
 
 ### Added
+- **Standard info screens in the base template** — About, Licenses and Policies
+  (`src/screens/pages/`) auto-register in the App stack and are linked from the
+  rebuilt basic **Settings** screen (app info, info links, clear-app-data with
+  confirmation). `@coderooz/feature-pages` is now app-identity env vars only
+- GitHub Packages registry configuration for the scoped `@coderooz/*` packages —
+  root `.npmrc` scope mapping, `publishConfig.registry` in every package, and a
+  `publish-packages.yml` workflow; the unscoped template stays on npmjs.org
+- `docs/cli-commands.md` — Registry & Authentication (GitHub Packages) section
+- **Auto-registered screens** — create `src/screens/<Name>Screen.tsx` and the route is
+  wired automatically. `scripts/generate-navigation.js` writes
+  `src/navigation/screens.generated.tsx`; `npm run nav:sync` and the
+  `prestart`/`preandroid`/`preios`/`preweb` hooks keep it in sync. Supports a
+  `// @nav-ignore` opt-out and an optional `navigation.config.json`
+- `docs/navigation.md` — navigation guide (added to the docs nav)
 - `@coderooz/feature-api` — online API / server connection feature package:
   unified Axios client, environment-driven config, normalized error handling,
   auth extension point, connectivity detection, request utilities, data-fetching
   hooks, and a JSONPlaceholder-backed demo screen
 - `docs/api-integration.md` rewritten as the full API integration guide
+
+### Changed
+- Upgraded the template and all 13 feature packages to **Expo SDK 57** (React 19.2,
+  React Native 0.86, TypeScript 6, Reanimated 4, NativeWind 4.2)
+- `.nvmrc` bumped to Node 24; `app.json` version aligned to 1.2.0
+- Renamed `SettingScreen.tsx` → `SettingsScreen.tsx` for the `<Name>Screen.tsx` convention
+- CLI scaffolds the base app from the bundled template so it always matches the feature set
+
+### Fixed
+- TypeScript 6 fixes (no `baseUrl`, `./`-prefixed `paths`, `*.css` module declaration)
+- `feature-clerk` error narrowing, `useAuth` hook, and case-sensitive form filenames
+- `feature-message` returns the `expo-sms` `SMSResponse` object (SDK 57 API shape)
 
 ## 1.0.4
 

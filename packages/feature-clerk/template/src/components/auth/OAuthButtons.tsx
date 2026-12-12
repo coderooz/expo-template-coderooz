@@ -14,7 +14,7 @@ const PROVIDERS = [
 export function OAuthButtons({ onError }: OAuthButtonsProps) {
   const { startSSOFlow } = useSSO();
 
-  const handleOAuth = async (strategy: string) => {
+  const handleOAuth = async (strategy: (typeof PROVIDERS)[number]['strategy']) => {
     try {
       const { createdSessionId, setActive } = await startSSOFlow({
         strategy,

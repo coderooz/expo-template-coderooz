@@ -4,9 +4,16 @@
   "description": "Reusable UI components: buttons, inputs, dialogs, sheets, snackbars, states, and screen layouts",
   "dependencies": {
     "@gorhom/bottom-sheet": "^5.1.0",
-    "react-native-reanimated": "~4.1.1",
-    "react-native-safe-area-context": "~5.6.0"
+    "react-native-reanimated": "4.5.1",
+    "react-native-safe-area-context": "~5.7.0"
   },
-  "requires": ["design-system"],
-  "provides": ["ui", "interactions", "states", "layouts"]
+  "requires": [
+    "design-system"
+  ],
+  "provides": [
+    "ui",
+    "interactions",
+    "states",
+    "layouts"
+  ]
 }

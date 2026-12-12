@@ -4,6 +4,7 @@
   - [Features](features.md)
 - Usage
   - [UI Components](ui-components.md)
+  - [Navigation](navigation.md)
   - [API Integration](api-integration.md)
   - [CLI Commands](cli-commands.md)
 - AI & Examples
@@ -11,4 +12,5 @@
   - [Showcase](showcase.md)
 - About
   - [Branching Strategy](branching-strategy.md)
+  - [Template Cleanup](template-cleanup.md)
   - [Changelog](changelog.md)

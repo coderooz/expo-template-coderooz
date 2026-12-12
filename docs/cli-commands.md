@@ -1,6 +1,62 @@
 # CLI Commands
 
+> ⏳ **Status: not yet published.** The `@coderooz/cli` package is in development.
+> The commands on this page describe the intended interface and will work once it ships.
+> Until then, scaffold with `npx create-expo-app --template expo-template-coderooz`.
+
 The Coderooz CLI provides commands to scaffold and extend Expo projects.
+
+## Registry & Authentication (GitHub Packages)
+
+The scoped `@coderooz/*` packages are published to **GitHub Packages**
+(`npm.pkg.github.com`), not npmjs.org. The unscoped template
+(`expo-template-coderooz`) remains on npmjs.org and needs no setup.
+
+This repository already carries the required configuration:
+
+- Root `.npmrc` — maps the `@coderooz` scope to GitHub Packages
+- `publishConfig.registry` in every `@coderooz/*` `package.json`
+- `.github/workflows/publish-packages.yml` — publishes `core`, `create-app`, `cli`
+  with `GITHUB_TOKEN` (`packages: write` permission)
+
+### One-time setup (consumers and local dev)
+
+GitHub Packages requires a personal access token (classic) with the `read:packages`
+scope. Add the token to your **user-level** `~/.npmrc` — never commit a token:
+
+```ini
+//npm.pkg.github.com/:_authToken=TOKEN
+```
+
+Or log in via the CLI (npm 9+ requires `--auth-type=legacy` for registry logins):
+
+```sh
+npm login --scope=@coderooz --auth-type=legacy --registry=https://npm.pkg.github.com
+# Username: your GitHub username
+# Password: the personal access token (classic)
+```
+
+The project `.npmrc` committed to this repository already routes `@coderooz/*`
+requests to GitHub Packages, so no per-project registry config is needed inside
+this monorepo. **Scaffolded apps don't need any of this** — features are woven in
+as plain files and apps depend only on public npm packages.
+
+### Publishing
+
+Publishing is automated: run the **Publish Packages** workflow
+(`.github/workflows/publish-packages.yml`) from the Actions tab. It publishes
+`@coderooz/core`, `@coderooz/create-app`, and `@coderooz/cli` in dependency order
+using `GITHUB_TOKEN`. Feature packages are not published — they ship inside the
+CLI bundle (`packages/create-app/public/features`).
+
+For a manual publish, authenticate with a personal access token (classic) with
+`write:packages` scope and run:
+
+```sh
+npm publish -w packages/core
+npm publish -w packages/create-app
+npm publish -w packages/cli
+```
 
 ## Installation
 

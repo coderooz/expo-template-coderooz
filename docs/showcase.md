@@ -10,7 +10,7 @@ how features compose. The showcase weaves 8 of the 13 features:
 - **Dynamic Pages** — config-driven pages resolved at runtime from a manifest
 - **Notifications** — local notifications setup
 - **Icons** — typed icon registry
-- **Pages** — About, Licenses, Policies screens
+- **Pages** — app identity env vars (the About, Licenses, Policies screens ship in the base template)
 - **Auth** — provider-agnostic auth service with secure token storage
 
 ## What It Shows
@@ -18,7 +18,8 @@ how features compose. The showcase weaves 8 of the 13 features:
 The showcase is generated from the base template plus an overlay
 (`scripts/showcase-overlay/`) that configures the feature packages above. The remaining
 feature packages (camera, biometrics, messages, clerk, api) are not included in the showcase
-but can be added to any project via `npx @coderooz/cli add camera`.
+but can be added to any project via the Coderooz CLI (⏳ not yet published —
+`npx @coderooz/cli add camera`).
 
 ## Important
 
@@ -53,4 +54,4 @@ examples/showcase/
 
 Every feature package's `template/` directory is copied in, dependencies are merged,
 and `app.json` plugins are appended — the same weave pipeline a real project gets via
-`npx @coderooz/cli create`.
+the Coderooz CLI (`npx @coderooz/cli create`, ⏳ not yet published).

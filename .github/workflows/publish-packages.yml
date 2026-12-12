@@ -1,0 +1,59 @@
+name: Publish Packages
+
+# Publishes the scoped @coderooz/* runtime packages to GitHub Packages.
+# The unscoped template (expo-template-coderooz) is published to npmjs.org
+# via release.yml / publish-manual.yml and must NOT be published here.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Git tag to publish (e.g. v1.2.0). Leave empty to publish the current main HEAD."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          scope: "@coderooz"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # Dependency order: core -> create-app -> cli.
+      # Feature packages are distributed inside the CLI bundle
+      # (packages/create-app/public/features) and are not published.
+      - name: Publish @coderooz/core
+        run: npm publish -w packages/core
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish @coderooz/create-app
+        run: npm publish -w packages/create-app
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish @coderooz/cli
+        run: npm publish -w packages/cli
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

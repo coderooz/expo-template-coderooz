@@ -24,27 +24,38 @@ not a monorepo.
 
 ## Quick Start (scaffold a project)
 
+> **Package status:** Only `expo-template-coderooz` is published to npm (latest
+> **v1.0.3**). The `@coderooz/cli` and `@coderooz/feature-*` packages are still **in
+> development and not yet published** — they will ship on **GitHub Packages**
+> (`npm.pkg.github.com`), so consuming them requires the one-time registry setup in
+> `docs/cli-commands.md`. The CLI commands below are planned, not runnable
+> today. Use `create-expo-app` to scaffold now.
+
 ```bash
-# Template only (no features)
+# Template from npm (works today — published base template)
 npx create-expo-app my-app --template expo-template-coderooz
 
-# With features (recommended)
+# NOTE: the GitHub URL copies the whole monorepo (packages/, docs/, examples/) into the
+# project — for template development, not for scaffolding a clean app. Prefer the npm
+# template above.
+
+# With features (PLANNED — requires @coderooz/cli, not yet published)
 npx @coderooz/cli create my-app --with sqlite,camera,notifs
 
-# Add features to an existing project
+# Add features to an existing project (PLANNED)
 npx @coderooz/cli add camera,notifs
 
-# See available features
+# See available features (PLANNED)
 npx @coderooz/cli list
 
-# Sync template files into an existing project
-npx @coderooz/cli update               # add-missing (default)
+# Sync template files into an existing project (PLANNED)
+npx @coderooz/cli update                 # add-missing (default)
 npx @coderooz/cli update --mode replace  # overwrite everything
 npx @coderooz/cli update --mode update   # smart-merge JSON configs (preserves app identity + feature plugins)
 ```
 
-Selecting a feature pulls in its `requires` automatically. `dynamic-pages` also installs
-`design-system`, `components`, and `sqlite`.
+Once the CLI ships, selecting a feature pulls in its `requires` automatically.
+`dynamic-pages` also installs `design-system`, `components`, and `sqlite`.
 
 ---
 
@@ -63,7 +74,7 @@ Selecting a feature pulls in its `requires` automatically. `dynamic-pages` also 
 | Icons | `@coderooz/feature-icons` | — | typed icons |
 | Messages | `@coderooz/feature-message` | — | SMS, OTP, phone validation |
 | Notifications | `@coderooz/feature-notifs` | — | push, local, channels |
-| Pages | `@coderooz/feature-pages` | — | About, Licenses, Policies |
+| Pages | `@coderooz/feature-pages` | — | App identity env vars (screens About/Licenses/Policies ship in the base template) |
 | SQLite | `@coderooz/feature-sqlite` | — | migrations, typed queries |
 
 Each feature is a `coderooz.json` manifest (declares `requires`, `provides`, `hooks`,
@@ -84,7 +95,7 @@ src/
 ├── config/         # App configuration (e.g. api.ts from feature-api)
 ├── hooks/          # Custom hooks
 ├── lib/            # Utilities (utils, storage, fetchData, connectDb)
-├── navigation/     # Route configs (App, Auth, OnBoarding, Splash)
+├── navigation/     # Route configs (App, Auth, OnBoarding) + screens.generated.tsx
 ├── screens/        # Screen components
 ├── services/       # API / DB / Notifications / page-engine / icons / auth
 ├── theme/          # Design tokens, colors, color schemes
@@ -119,18 +130,35 @@ src/
 ### Base structure (always present)
 
 - **Navigation:** `src/navigation/` exports `AppNavigation`, `AuthNavigation`,
-  `OnBoardingNavigation`, `SplashNavigation`. Wire screens into the relevant group.
+  `OnBoardingNavigation`. The **App stack auto-registers every
+  `src/screens/**/<Name>Screen.tsx` file** — you never wire routes by hand.
 - **Context providers:** `AlertProvider`, `AppProvider`, `ThemeProvider`,
   `ToastProvider`, `UserProvider` — wrap the app in `App.tsx`. Feature hooks add more
   (e.g. `PageEngineProvider` from dynamic-pages).
 - **Hooks:** `useStorage`, `UserHook`, plus feature hooks like `useTheme`.
 - **Lib:** `utils`, `storage` (AsyncStorage-backed), `fetchData`, `connectDb`.
 
-### Adding a screen
+### Adding a screen (zero navigation wiring)
 
-1. Create `src/screens/<Name>Screen.tsx`.
-2. Register it in the appropriate `src/navigation/*.tsx` route config.
-3. If a feature provides navigation hooks, follow the feature's manifest contract.
+1. Create `src/screens/<Name>Screen.tsx` with a default export.
+2. That's it. The route name is the file name minus `Screen`
+   (`SettingsScreen.tsx` → route `Settings`) and the header title is the camelCase
+   name split into words (`ThemeDemo` → "Theme Demo").
+
+`npm run nav:sync` regenerates `src/navigation/screens.generated.tsx`, and the
+`prestart` / `preandroid` / `preios` / `preweb` hooks run it automatically before the
+dev server or a native build. `AppNavigation` maps over the generated list, so no
+manual `<Stack.Screen>` entries are ever needed.
+
+Options (all optional):
+
+- **Skip a screen:** add a `// @nav-ignore` comment in the file.
+- **Per-screen config:** create `navigation.config.json` at the project root:
+  ```json
+  { "ignore": ["FooScreen"], "titles": { "Home": "Dashboard" } }
+  ```
+- **`SplashScreen` / `AuthScreen` are ignored by default** — they belong to the
+  Onboarding/Auth stacks, not the App stack.
 
 ### Using a feature
 
@@ -185,8 +213,8 @@ Expo public vars are prefixed `EXPO_PUBLIC_` (e.g. `EXPO_PUBLIC_API_URL`,
 | `npm run typecheck` | TypeScript `--noEmit` |
 | `npm test` | Vitest (runs any tests you add; exits 0 when none exist) |
 | `npm run build` / `npm run build:all` | Monorepo-only (bundle template + feature assets); prints a notice and exits 0 in standalone apps |
-| `npx @coderooz/cli add <feature>` | Add a feature |
-| `npx @coderooz/cli update` | Sync missing template files |
+| `npx @coderooz/cli add <feature>` | Add a feature (⏳ not yet published) |
+| `npx @coderooz/cli update` | Sync missing template files (⏳ not yet published) |
 
 ---
 

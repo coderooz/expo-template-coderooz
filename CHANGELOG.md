@@ -1,5 +1,31 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+* **feature-pdf:** add @coderooz/feature-pdf package (packages/feature-pdf) providing PDF document generation, view-shot capture, and native file sharing flow via expo-print and expo-sharing
+* **uaif-integration:** verify UAIF framework adapter compatibility (@uaif/adapter-expo) with zero Node built-in leakage in client bundles
+* **packages:** configure GitHub Packages as the registry for all scoped `@coderooz/*` packages — root `.npmrc` scope mapping, `publishConfig.registry` in every package, and a `publish-packages.yml` workflow (publishes `core`, `create-app`, `cli` with `GITHUB_TOKEN` + `packages: write`). The unscoped `expo-template-coderooz` template remains on npmjs.org
+* **navigation:** auto-register every `src/screens/**/<Name>Screen.tsx` file in the App stack — `scripts/generate-navigation.js` writes `src/navigation/screens.generated.tsx`, which `AppNavigation` renders. Adds `npm run nav:sync` plus `prestart`/`preandroid`/`preios`/`preweb` hooks, a `// @nav-ignore` opt-out, and an optional root `navigation.config.json` for ignores/titles
+* **cli:** run the navigation generator after weaving features (`runPostInstall`), so feature screens are wired automatically
+
+### Changed
+
+* **template:** ship the standard info screens in the base template — `src/screens/pages/AboutScreen.tsx`, `LicensesScreen.tsx`, `PoliciesScreen.tsx` are auto-registered and linked from the rebuilt **Settings** screen (app info, links, clear-app-data). `@coderooz/feature-pages` is slimmed to its app-identity env vars (`EXPO_PUBLIC_APP_NAME`/`EXPO_PUBLIC_APP_VERSION`); contact emails unified to `contact@coderooz.in`
+* **template:** rename `SettingScreen.tsx` → `SettingsScreen.tsx` to match the `<Name>Screen.tsx` convention (route stays `Settings`)
+
+* **deps:** upgrade the template and all 13 feature packages to Expo SDK 57 (React 19.2, React Native 0.86, TypeScript 6, Reanimated 4, NativeWind 4.2)
+* **cli:** scaffold the base app from the bundled template so it always matches the feature set, instead of pulling the stale published npm template
+
+### Fixed
+
+* **create-app:** copy `package.json` during scaffold (npm never lists it in `files`) and write an app `.gitignore`
+* **feature-api:** emit a `./`-prefixed tsconfig path alias (`./src/config/*`) so scaffolded apps typecheck under TypeScript 6
+* **feature-clerk:** narrow Clerk errors with `isClerkAPIResponseError`, fix the `useAuth` self-import + hook-in-callback, and rename the forms to `ClerkSignInForm`/`ClerkSignUpForm` to avoid a case-insensitive filename clash with the base auth components
+* **feature-message:** return the `expo-sms` `SMSResponse` object directly (SDK 57 API shape)
+* **template:** TypeScript 6 fixes (no `baseUrl`, `./`-prefixed `paths`, `*.css` module declaration); `.nvmrc` bumped to Node 24; `app.json` version aligned to 1.2.0
+
 ## [1.2.0](https://github.com/coderooz/expo-template-coderooz/compare/v1.1.0...v1.2.0) (2026-08-02)
 
 

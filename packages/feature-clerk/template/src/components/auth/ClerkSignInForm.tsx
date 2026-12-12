@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ActivityIndicator } from 'react-native';
-import { useSignIn, useSignUp } from '@clerk/expo';
+import { useSignIn, useSignUp, isClerkAPIResponseError } from '@clerk/expo';
 
 import { OAuthButtons } from './OAuthButtons';
 
@@ -22,12 +22,14 @@ export function SignInForm() {
     const { error } = await signIn.password({ emailAddress, password });
 
     if (error) {
-      if (error.errors?.[0]?.code === 'form_identifier_not_found') {
+      if (isClerkAPIResponseError(error) && error.errors[0]?.code === 'form_identifier_not_found') {
         const { error: signUpError } = await signUp.password({ emailAddress, password });
         if (signUpError) {
           const errs: Record<string, string> = {};
-          for (const e of signUpError.errors ?? []) {
-            if (e.meta?.paramName) errs[e.meta.paramName] = e.longMessage ?? e.message;
+          if (isClerkAPIResponseError(signUpError)) {
+            for (const e of signUpError.errors) {
+              if (e.meta?.paramName) errs[e.meta.paramName] = e.longMessage ?? e.message;
+            }
           }
           setFieldErrors(errs);
           return;
@@ -38,8 +40,10 @@ export function SignInForm() {
       }
 
       const errs: Record<string, string> = {};
-      for (const e of error.errors ?? []) {
-        if (e.meta?.paramName) errs[e.meta.paramName] = e.longMessage ?? e.message;
+      if (isClerkAPIResponseError(error)) {
+        for (const e of error.errors) {
+          if (e.meta?.paramName) errs[e.meta.paramName] = e.longMessage ?? e.message;
+        }
       }
       setFieldErrors(errs);
       return;
@@ -56,7 +60,8 @@ export function SignInForm() {
   const handleVerifyCode = async () => {
     const { error } = await signUp.verifications.verifyEmailCode({ code });
     if (error) {
-      setFieldErrors({ code: error.errors?.[0]?.longMessage ?? 'Invalid code' });
+      const errorMessage = isClerkAPIResponseError(error) ? error.errors[0]?.longMessage : undefined;
+      setFieldErrors({ code: errorMessage ?? 'Invalid code' });
       return;
     }
     if (signUp.status === 'complete') {

@@ -8,7 +8,7 @@
     }
   },
   "dependencies": {
-    "expo-notifications": "~0.32.13",
-    "expo-device": "~8.0.9"
+    "expo-notifications": "~57.0.22",
+    "expo-device": "~57.0.2"
   }
 }

@@ -34,8 +34,11 @@ Before doing any work, load context in this order:
 2. **`AGENTS.md`** (repository root) — project identity, structure, conventions, workflows
 3. **`GOVERNANCE.md`** (repository root) — this rulebook
 4. **`GOVERNANCE.md`** (global, `~/.config/opencode/`) — machine-level rules (maintainer only)
-5. **`README.md`** — human-facing overview
-6. **`coderooz.json`** of any feature package you touch — manifest contract
+5. **`.workspace/PRI/PROJECT_REFERENCE_INDEX.md`** — structural map: what exists and where
+6. **`.workspace/LFI/`** — behavioral map: what happens and how (`LOGIC_FLOW_INDEX.md`,
+   `DIAGRAMS.md`, `COMPONENT_INTERACTIONS.md`, `ERROR_PATHS.md`)
+7. **`README.md`** — human-facing overview
+8. **`coderooz.json`** of any feature package you touch — manifest contract
 
 If any context file is missing or stale, update it or flag it before proceeding.
 
@@ -112,16 +115,24 @@ silently working around it.
 ### 4.1 No Root-Level Reports
 
 - **Never** create reports, audits, or analysis files in the repository root.
-- All reports go in `Reports/{Category}/` subdirectories.
+- All reports go in `.workspace/reports/{Category}/` subdirectories. The category code
+  in the filename must match the directory (`Governance` → `GOV`, `Audit` → `AUDIT`,
+  `Validation` → `VALID`, `Security` → `SEC`, `Investigation` → `INVEST`).
+- Reports are development artifacts and are **not committed** (`.workspace/` is
+  gitignored). `REPORT_INDEX.md` stays in the root and indexes them.
+- Legacy reports under `Reports/{Category}/` remain indexed but **new** reports must
+  not be created there.
 - Exception (approved root files): `AGENTS.md`, `GOVERNANCE.md`, `README.md`,
   `CHANGELOG.md`, `LICENSE`, `.gitignore`, `package.json`, `opencode.jsonc`,
   `.env.example`, and other files that are part of the shipped template.
 
 ### 4.2 Use `.workspace/` for Temporary Files
 
-- Scratch files, drafts, and temp output go in `.workspace/` (`{scratch,drafts,tmp}`).
-- `.workspace/` is gitignored — never commit it.
-- Clean up `.workspace/` after the task is complete.
+- Scratch files, drafts, and temp output go in `.workspace/` — `reports/`, `ai/`,
+  `sessions/`, `temp/`, `planning/`, `validation/`, `logs/`, `research/`, `generated/`.
+- `.workspace/` is gitignored — **except** the durable reference systems
+  `.workspace/PRI/` and `.workspace/LFI/`, which MUST be committed (see §4.5).
+- Clean up temporary files after the task is complete.
 
 ### 4.3 Report Naming Convention
 
@@ -133,14 +144,29 @@ Every report file is named:
 
 Examples:
 
-- `AUDIT_GOVERNANCE_LAYER_20260731.md`
-- `TEST_SUITE_SUMMARY_20260731.md`
-- `REPORT_SHOWCASE_IMPLEMENTATION_20260731.md`
+- `GOV_AI_GOVERNANCE_LAYER_20260731.md`
+- `VALID_TEST_SUITE_SUMMARY_20260731.md`
+- `SEC_DEPENDENCY_AUDIT_20260731.md`
 
 ### 4.4 Index Reports
 
 - Add every new report to `REPORT_INDEX.md` (if present) under the matching category.
 - Keep the index in sync with the files on disk.
+
+### 4.5 Reference Systems (PRI & LFI) — Mandatory
+
+The repository maintains two committed reference systems (durable project knowledge):
+
+| System | Location | Describes |
+|--------|----------|-----------|
+| **PRI** | `.workspace/PRI/PROJECT_REFERENCE_INDEX.md` | Structure — what exists and where |
+| **LFI** | `.workspace/LFI/` (`LOGIC_FLOW_INDEX.md`, `DIAGRAMS.md`, `COMPONENT_INTERACTIONS.md`, `ERROR_PATHS.md`) | Behavior — what happens and how |
+
+- Both are **committed** (`.gitignore` carves them out of the `.workspace/` ignore rule).
+- Update the PRI when structure changes and the LFI when behavior changes, in the same
+  task as the change.
+- Never populate them from assumptions — mark unknowns `UNVERIFIED`.
+- They are not MCP memory: PRI/LFI describe the current project; memory records why.
 
 ---
 
@@ -203,10 +229,11 @@ See `docs/branching-strategy.md` for the full design. Summary for AI agents:
 Before completing any session, verify:
 
 - [ ] No new files in repository root (except approved template files)
-- [ ] All reports in correct `Reports/` subdirectory
+- [ ] All reports in the correct `.workspace/reports/{Category}/` subdirectory
 - [ ] All reports follow the `{CATEGORY}_{DESCRIPTOR}_{YYYYMMDD}.md` naming convention
 - [ ] `REPORT_INDEX.md` updated (if present)
-- [ ] `.workspace/` cleaned up
+- [ ] PRI and LFI synchronized with structural/behavioral changes
+- [ ] `.workspace/` temporary files cleaned up (PRI/LFI retained)
 - [ ] Documentation sets (`LLM.txt`, `AGENTS.md`, `GOVERNANCE.md`, `docs/`) kept in sync
 - [ ] Branch rules respected (no long-lived feature branches, no manual pushes to artifact branches)
 - [ ] Validation suite green: lint, typecheck, test, build

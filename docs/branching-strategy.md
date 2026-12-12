@@ -94,7 +94,7 @@ is the canonical one; more can be added (`notes-app`, `ecommerce`, `chat`, …).
 
 - Branch name: `examples/<name>` (e.g. `examples/showcase`, `examples/notes-app`)
 - Content: the generated app at its root — **no monorepo, no `packages/`** — exactly
-  what a user gets from `npx @coderooz/cli create`
+  what a user gets from `npx @coderooz/cli create` (⏳ CLI not yet published)
 - Each branch is an **artifact**: never hand-edited, never merged, no PRs
 
 ### How examples are defined

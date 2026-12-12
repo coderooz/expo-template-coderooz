@@ -8,7 +8,7 @@
     }
   },
   "dependencies": {
-    "expo-local-authentication": "~15.1.0",
-    "expo-secure-store": "~14.2.0"
+    "expo-local-authentication": "~57.0.3",
+    "expo-secure-store": "~57.0.4"
   }
 }

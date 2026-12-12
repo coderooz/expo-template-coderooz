@@ -4,9 +4,17 @@
   "description": "Dynamic page builder: config-driven runtime page resolution with template/component/action registries, SQLite caching, and hot-reload",
   "dependencies": {
     "zod": "^3.24.0",
-    "expo-sqlite": "~16.0.9",
-    "react-native-reanimated": "~4.1.1"
+    "expo-sqlite": "~57.0.4",
+    "react-native-reanimated": "4.5.1"
   },
-  "requires": ["design-system", "components", "sqlite"],
-  "provides": ["page-engine", "dynamic-screens", "built-in-templates"]
+  "requires": [
+    "design-system",
+    "components",
+    "sqlite"
+  ],
+  "provides": [
+    "page-engine",
+    "dynamic-screens",
+    "built-in-templates"
+  ]
 }

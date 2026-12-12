@@ -6,7 +6,10 @@
   "author": "Coderooz (https://github.com/coderooz)",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "files": ["dist", "public"],
+  "files": [
+    "dist",
+    "public"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/coderooz/expo-template-coderooz.git"
@@ -15,7 +18,13 @@
     "url": "https://github.com/coderooz/expo-template-coderooz/issues"
   },
   "homepage": "https://coderooz.github.io/expo-template-coderooz/",
-  "keywords": ["expo", "coderooz", "scaffold", "react-native", "cli"],
+  "keywords": [
+    "expo",
+    "coderooz",
+    "scaffold",
+    "react-native",
+    "cli"
+  ],
   "engines": {
     "node": ">=18.0.0"
   },
@@ -33,6 +42,7 @@
     "@types/node": "^22.0.0"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://npm.pkg.github.com"
   }
 }

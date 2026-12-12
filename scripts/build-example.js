@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const CREATE_APP = path.join(ROOT, 'packages', 'create-app');
@@ -92,6 +93,11 @@ function main() {
     android: 'expo run:android',
     ios: 'expo run:ios',
     web: 'expo start --web',
+    'nav:sync': 'node scripts/generate-navigation.js',
+    prestart: 'npm run nav:sync',
+    preandroid: 'npm run nav:sync',
+    preios: 'npm run nav:sync',
+    preweb: 'npm run nav:sync',
     lint: 'expo lint',
     typecheck: 'tsc --noEmit',
   };
@@ -133,6 +139,12 @@ function main() {
     }
     copyRecursive(OVERLAY_SRC, TARGET);
     ok('overlay copied');
+  }
+
+  const navScript = path.join(TARGET, 'scripts', 'generate-navigation.js');
+  if (fs.existsSync(navScript)) {
+    execFileSync('node', ['scripts/generate-navigation.js'], { cwd: TARGET, stdio: 'inherit' });
+    ok('navigation synced (screens.generated.tsx)');
   }
 
   const finalPkg = JSON.parse(fs.readFileSync(pkgPath, 'utf-8'));

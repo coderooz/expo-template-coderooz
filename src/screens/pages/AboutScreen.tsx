@@ -1,16 +1,27 @@
+/**@format
+ * @coderooz
+ * @author (Ranit Saha) <contact@coderooz.in>
+ * @filePath src/screens/pages/AboutScreen.tsx
+ * @accessPath @/screens/pages/AboutScreen
+ * @description Standard About screen: app identity, version info and contact links
+ * @created 2026-10-11
+ * @lastModified 2026-10-11
+ * @version 1.0.0
+ */
+
 import { View, Text, ScrollView, Linking, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Application from 'expo-application';
 
 export default function AboutScreen() {
-  const appName = process.env.EXPO_PUBLIC_APP_NAME ?? 'MyApp';
+  const appName = Application.applicationName ?? process.env.EXPO_PUBLIC_APP_NAME ?? 'MyApp';
   const appVersion = Application.nativeApplicationVersion ?? '1.0.0';
   const buildNumber = Application.nativeBuildVersion ?? '1';
 
   const links = [
     { label: 'Website', url: 'https://coderooz.in' },
     { label: 'GitHub', url: 'https://github.com/coderooz' },
-    { label: 'Email', url: 'mailto:coderooz@outlook.com' },
+    { label: 'Email', url: 'mailto:contact@coderooz.in' },
   ];
 
   return (
@@ -32,7 +43,7 @@ export default function AboutScreen() {
           </Text>
         </View>
 
-        <View className="space-y-3">
+        <View className="gap-3">
           {links.map((link) => (
             <TouchableOpacity
               key={link.label}

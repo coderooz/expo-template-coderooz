@@ -1,0 +1,15 @@
+{
+  "name": "pdf",
+  "version": "1.0.4",
+  "description": "PDF generation, view capture, printing, and file sharing flow",
+  "hooks": {
+    "env": {
+      "EXPO_PUBLIC_PDF_ENABLED": "true"
+    }
+  },
+  "dependencies": {
+    "expo-print": "~57.0.2",
+    "expo-sharing": "~57.0.3",
+    "react-native-view-shot": "~4.0.3"
+  }
+}

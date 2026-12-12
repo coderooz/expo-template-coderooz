@@ -1,7 +1,7 @@
 {
   "name": "pages",
   "version": "1.0.4",
-  "description": "Standard info screens: About, Licenses, Policies, and App Info",
+  "description": "App identity env vars (app name & version). The standard info screens (About, Licenses, Policies) ship in the base template",
   "hooks": {
     "env": {
       "EXPO_PUBLIC_APP_NAME": "MyApp",

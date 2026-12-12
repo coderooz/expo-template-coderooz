@@ -4,7 +4,10 @@
   "description": "Biometric authentication for Coderooz Expo projects",
   "license": "MIT",
   "author": "Coderooz (https://github.com/coderooz)",
-  "files": ["coderooz.json", "template"],
+  "files": [
+    "coderooz.json",
+    "template"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/coderooz/expo-template-coderooz.git"
@@ -13,11 +16,19 @@
     "url": "https://github.com/coderooz/expo-template-coderooz/issues"
   },
   "homepage": "https://coderooz.github.io/expo-template-coderooz/",
-  "keywords": ["expo", "coderooz", "biometrics", "fingerprint", "face-id", "react-native"],
+  "keywords": [
+    "expo",
+    "coderooz",
+    "biometrics",
+    "fingerprint",
+    "face-id",
+    "react-native"
+  ],
   "engines": {
     "node": ">=18.0.0"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://npm.pkg.github.com"
   }
 }

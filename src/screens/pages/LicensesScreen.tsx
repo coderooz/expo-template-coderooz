@@ -1,3 +1,14 @@
+/**@format
+ * @coderooz
+ * @author (Ranit Saha) <contact@coderooz.in>
+ * @filePath src/screens/pages/LicensesScreen.tsx
+ * @accessPath @/screens/pages/LicensesScreen
+ * @description Standard open-source licenses screen
+ * @created 2026-10-11
+ * @lastModified 2026-10-11
+ * @version 1.0.0
+ */
+
 import { View, Text, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 

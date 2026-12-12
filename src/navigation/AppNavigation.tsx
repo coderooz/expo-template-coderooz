@@ -1,40 +1,47 @@
 /**@format
  * @coderooz
  * @author (Ranit Saha) <coderooz.dev@gmail.com>
- * @filePath src/navigation/AppNaviation.tsx 
- * @accessPath @/navigation/AppNaviation
- * @description
+ * @filePath src/navigation/AppNavigation.tsx
+ * @accessPath @/navigation/AppNavigation
+ * @description Main app stack. Every `src/screens/**<Name>Screen.tsx` file is
+ *              registered automatically by `npm run nav:sync` (see
+ *              `@/navigation/screens.generated`). Do not register screens here.
  * @created 2025-11-21
- * @lastModified 2025-11-23
- * @version 1.0.1 - Updated version of the previous version.
+ * @lastModified 2026-01-14
+ * @version 1.1.0 - Auto-register screens from src/screens via screens.generated.
  */
 
 import { createStackNavigator } from '@react-navigation/stack';
-import HomeScreen from '@/screens/HomeScreen';
-import SettingScreen from '@/screens/SettingScreen';
 import HeaderComponent from '@/components/Header';
+import { appScreens } from '@/navigation/screens.generated';
 
 const Stack = createStackNavigator();
-
 
 /**
  * AppNavigationContainer
  * ----------------------
- * The container that stores all the navigation stack of the major pages of the application.
- * 
+ * The container that stores the navigation stack of the major pages of the application.
+ * Screens are discovered from `src/screens/**<Name>Screen.tsx` and injected by
+ * `scripts/generate-navigation.js` into `screens.generated.tsx`.
+ *
  * @returns React.ReactNode
  */
 
 export default function AppNavigationContainer() {
-
   return (
     <Stack.Navigator
       screenOptions={{
         header: (props) => <HeaderComponent {...props} />,
       }}
     >
-      <Stack.Screen name="Home" component={HomeScreen} />
-      <Stack.Screen name="Settings" component={SettingScreen} />
+      {appScreens.map((screen) => (
+        <Stack.Screen
+          key={screen.name}
+          name={screen.name}
+          component={screen.component}
+          options={{ title: screen.title }}
+        />
+      ))}
     </Stack.Navigator>
   );
 }

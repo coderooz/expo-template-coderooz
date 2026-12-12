@@ -16,7 +16,7 @@ export async function sendSms(
   }
 
   const result = await SMS.sendSMSAsync(recipients, message, options);
-  return { result };
+  return result;
 }
 
 export async function isSmsAvailable(): Promise<boolean> {

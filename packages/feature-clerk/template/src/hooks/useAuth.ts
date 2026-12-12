@@ -1,12 +1,11 @@
-import { useAuth, useUser } from '@clerk/expo';
+import { useAuth as useClerkAuth, useClerk, useUser } from '@clerk/expo';
 
 export function useAuth() {
-  const { isLoaded, isSignedIn, getToken } = useAuth();
+  const { isLoaded, isSignedIn, getToken } = useClerkAuth();
   const { user } = useUser();
+  const { signOut: clerkSignOut } = useClerk();
 
   const signOut = async () => {
-    const { useClerk } = await import('@clerk/expo');
-    const { signOut: clerkSignOut } = useClerk();
     await clerkSignOut();
   };
 

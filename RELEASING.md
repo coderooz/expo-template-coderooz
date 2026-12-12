@@ -109,3 +109,8 @@ If a broken package is published:
 - [ ] `cd test-app && npx @coderooz/cli update` reconciles without errors
 - [ ] Tag exists on GitHub: `git tag -l "v*"`
 - [ ] GitHub Actions release workflow completed (if applicable)
+
+## Template Cleanup
+
+Before tagging, run through the [Template Cleanup Checklist](docs/template-cleanup.md)
+(generated folders, lockfiles, `.gitignore`, validation suite, sandbox scaffold test).

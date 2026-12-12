@@ -47,7 +47,10 @@ packages/create-app/public/
 .vscode/
 
 # workspace (temporary AI-agent files — never commit)
-.workspace/
+.workspace/*
+# ...except the durable reference systems (PRI + LFI), which MUST be committed
+!.workspace/PRI/
+!.workspace/LFI/
 
 # MCP runtime state (regenerated every session)
 .mcp-runtime.json

@@ -7,8 +7,10 @@ productive and safe. It ships with the template, so every generated project gets
 **Related files (read in this order):**
 1. `LLM.txt` — single-context entry point for building projects with this template (features, structure, usage)
 2. `GOVERNANCE.md` — mandatory governance rules for AI agents (reports, naming, validation, hygiene)
-3. `README.md` — human-facing overview
-4. `docs/` — Jekyll documentation site (GitHub Pages)
+3. `.workspace/PRI/PROJECT_REFERENCE_INDEX.md` — structural map: what exists and where
+4. `.workspace/LFI/` — behavioral map: what happens and how (`LOGIC_FLOW_INDEX.md`, `DIAGRAMS.md`, `COMPONENT_INTERACTIONS.md`, `ERROR_PATHS.md`)
+5. `README.md` — human-facing overview
+6. `docs/` — Jekyll documentation site (GitHub Pages)
 
 ---
 
@@ -32,8 +34,16 @@ used three ways:
 | Use case | Command |
 |----------|---------|
 | Scaffold directly (no features) | `npx create-expo-app my-app --template expo-template-coderooz` |
-| Scaffold with features (CLI) | `npx @coderooz/cli create my-app --with sqlite,camera,notifs,api` |
-| Add features to an existing app | `npx @coderooz/cli add camera,notifs,api` |
+| Scaffold from GitHub (copies the monorepo — for template dev only) | `npx create-expo-app my-app --template https://github.com/coderooz/expo-template-coderooz` |
+| Scaffold with features (CLI) | `npx @coderooz/cli create my-app --with sqlite,camera,notifs,api` — ⏳ not yet published |
+| Add features to an existing app | `npx @coderooz/cli add camera,notifs,api` — ⏳ not yet published |
+
+> **Package status:** Only `expo-template-coderooz` is published to npm (latest **v1.0.3**).
+> `@coderooz/cli`, `@coderooz/create-app`, `@coderooz/core`, and `@coderooz/feature-*`
+> are **in development and not yet published**; CLI commands are planned, not runnable today.
+> Scoped `@coderooz/*` packages target **GitHub Packages** (`npm.pkg.github.com`) —
+> publish via `.github/workflows/publish-packages.yml`; the unscoped template stays on
+> npmjs.org. Registry mapping lives in the root `.npmrc` + each package's `publishConfig`.
 
 A generated project is a **standalone Expo app** (not a monorepo). Feature packages are
 "woven" into it: their `template/` files are copied in, `package.json` deps are merged,
@@ -51,7 +61,7 @@ A generated project is a **standalone Expo app** (not a monorepo). Feature packa
 │   ├── cli/               # Commander-based CLI (create, add, list, update)
 │   └── feature-*/         # 13 composable feature packages
 ├── docs/                  # Jekyll documentation site (GitHub Pages)
-├── scripts/               # Build + release validation tooling
+├── scripts/               # Build, navigation + release validation tooling
 │   └── showcase-overlay/  # Source for the showcase example
 ├── examples/showcase/     # Generated showcase app (build output — regenerate, don't edit)
 ├── .github/               # CI/CD, issue templates, community files
@@ -66,7 +76,7 @@ A generated project is a **standalone Expo app** (not a monorepo). Feature packa
 |---------|---------|
 | `@coderooz/core` | Zod-validated feature manifests, config merge, template copier, dependency merger, hooks engine, reconcile engine |
 | `@coderooz/create-app` | Scaffold orchestration, multi-feature weaving, update/reconcile modes |
-| `@coderooz/cli` | Commander CLI: `create`, `add`, `list`, `update` |
+| `@coderooz/cli` | Commander CLI: `create`, `add`, `list`, `update` (⏳ not yet published to npm) |
 | `@coderooz/feature-*` | 13 composable feature packages (see table below) |
 
 Each feature package has a `coderooz.json` manifest and a `template/` directory. The
@@ -94,7 +104,7 @@ from the root package files + feature packages. Never edit files under
 | Icons | `@coderooz/feature-icons` | — | typed icons |
 | Messages | `@coderooz/feature-message` | — | SMS, OTP, phone validation |
 | Notifications | `@coderooz/feature-notifs` | — | push, local, channels |
-| Pages | `@coderooz/feature-pages` | — | About, Licenses, Policies |
+| Pages | `@coderooz/feature-pages` | — | App identity env vars (screens About/Licenses/Policies ship in the base template) |
 | SQLite | `@coderooz/feature-sqlite` | — | migrations, typed queries |
 
 Dependencies declared in `requires` are pulled in automatically: selecting
@@ -113,7 +123,7 @@ src/
 ├── config/         # App configuration (e.g. api.ts from feature-api)
 ├── hooks/          # Custom hooks
 ├── lib/            # Utilities (utils, storage, fetchData, connectDb)
-├── navigation/     # Route configs (App, Auth, OnBoarding, Splash)
+├── navigation/     # Route configs (App, Auth, OnBoarding) + screens.generated.tsx
 ├── screens/        # Screen components
 ├── services/       # API / DB / Notifications / page-engine / icons / auth
 ├── theme/          # Design tokens, colors, color schemes
@@ -149,9 +159,31 @@ For hands-on guidance on using the features, services, and conventions when buil
 project, read **`LLM.txt`** — it is the single-context entry point for AI agents building
 apps on top of this template.
 
+### Screen auto-registration (no manual navigation)
+
+The App stack registers **every `src/screens/**/<Name>Screen.tsx` file automatically** —
+never hand-wire `<Stack.Screen>` entries.
+
+- **Route name** = file name minus `Screen` (`SettingsScreen.tsx` → route `Settings`)
+- **Header title** = camelCase split into words (`ThemeDemo` → "Theme Demo")
+- `src/navigation/AppNavigation.tsx` maps over `appScreens` from the **generated**
+  `src/navigation/screens.generated.tsx` — never edit that file by hand.
+- `scripts/generate-navigation.js` writes it. `npm run nav:sync` runs it on demand; the
+  `prestart` / `preandroid` / `preios` / `preweb` hooks run it before every dev server or
+  native build. The CLI also runs it after weaving features (see `runPostInstall`).
+- **Opt out:** add a `// @nav-ignore` comment in the file, or list the screen in a root
+  `navigation.config.json` (`{ "ignore": [...], "titles": { "Home": "Dashboard" } }`).
+- `SplashScreen` / `AuthScreen` are ignored by default (Onboarding/Auth stacks).
+
+> If you add screens while a dev server is running, re-run `npm run nav:sync` (or restart
+> via `npm start`) to regenerate routes.
+
 ---
 
 ## CLI Usage
+
+> ⏳ **Not yet published to npm.** The `@coderooz/cli` package is in development.
+> The commands below describe the intended interface and will work once it ships.
 
 ```bash
 npx @coderooz/cli create <name> [--with sqlite,camera,notifs,api]
@@ -191,7 +223,8 @@ npx @coderooz/cli list                     # list available features
 | `npm test` | Vitest (core, feature-design-system, feature-dynamic-pages) |
 | `npm run lint` | ESLint via expo |
 | `npm run typecheck` | TypeScript `--noEmit` |
-| `npm run start` | Expo dev server |
+| `npm run nav:sync` | Regenerate `src/navigation/screens.generated.tsx` from `src/screens/` |
+| `npm run start` | Expo dev server (runs `nav:sync` first via `prestart`) |
 
 **Before finishing any task:** run `npm run lint`, `npm run typecheck`, `npm test`,
 `npm run build:all`.
@@ -222,14 +255,15 @@ The overlay source lives in `scripts/showcase-overlay/`.
 
 `GOVERNANCE.md` is the enforceable rulebook for AI agents. Key rules:
 
-1. **No root-level reports** — reports/audits go in `Reports/{Category}/`, not repo root
-2. **Use `.workspace/`** for temporary files (never commit them)
-3. **Naming convention** — `{CATEGORY}_{DESCRIPTOR}_{YYYYMMDD}.md`
+1. **No root-level reports** — reports/audits go in `.workspace/reports/{Category}/`, not repo root
+2. **Use `.workspace/`** for temporary files (reports are not committed)
+3. **Naming convention** — `{CATEGORY}_{DESCRIPTOR}_{YYYYMMDD}.md` (category code matches the directory)
 4. **Index reports** in `REPORT_INDEX.md`
-5. **Validate before finishing** — lint, typecheck, test, build
-6. **Never commit secrets, API keys, or `.env` files**
-7. **Never run destructive commands without confirmation**
-8. **Read before editing** — validate context first
+5. **Keep PRI + LFI current** — `.workspace/PRI/` and `.workspace/LFI/` are committed reference systems
+6. **Validate before finishing** — lint, typecheck, test, build
+7. **Never commit secrets, API keys, or `.env` files**
+8. **Never run destructive commands without confirmation**
+9. **Read before editing** — validate context first
 
 ---
 

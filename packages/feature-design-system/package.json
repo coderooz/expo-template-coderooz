@@ -4,7 +4,10 @@
   "description": "Design system foundation: tokens, colors, typography, theme engine, and primitives for Coderooz Expo projects",
   "license": "MIT",
   "author": "Coderooz (https://github.com/coderooz)",
-  "files": ["coderooz.json", "template"],
+  "files": [
+    "coderooz.json",
+    "template"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/coderooz/expo-template-coderooz.git"
@@ -13,9 +16,21 @@
     "url": "https://github.com/coderooz/expo-template-coderooz/issues"
   },
   "homepage": "https://coderooz.github.io/expo-template-coderooz/",
-  "keywords": ["expo", "coderooz", "design-system", "theme", "tokens", "react-native"],
-  "engines": { "node": ">=18.0.0" },
-  "publishConfig": { "access": "public" },
+  "keywords": [
+    "expo",
+    "coderooz",
+    "design-system",
+    "theme",
+    "tokens",
+    "react-native"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://npm.pkg.github.com"
+  },
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest"

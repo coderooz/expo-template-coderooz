@@ -20,7 +20,8 @@ import { Button } from "@/components/items/Button";
 <Button variant="primary" onPress={() => {}} />
 ```
 
-For a full design system (tokens, themes, primitives), add the design-system feature:
+For a full design system (tokens, themes, primitives), add the design-system feature
+(⏳ CLI not yet published to npm):
 
 ```sh
 npx @coderooz/cli add design-system,components

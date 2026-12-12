@@ -25,13 +25,29 @@ See [Branching Strategy](branching-strategy) for the full design.
 
 ## Key Rules for AI Agents
 
-1. **No root-level reports** — reports/audits go in `Reports/{Category}/`, never repo root
-2. **Use `.workspace/`** for temporary files (never committed)
-3. **Report naming** — `{CATEGORY}_{DESCRIPTOR}_{YYYYMMDD}.md`
-4. **Validate before finishing** — lint, typecheck, test, build
-5. **Never commit secrets, API keys, or `.env` files**
-6. **No destructive commands without confirmation**
-7. **Read before editing** — validate context first
+1. **No root-level reports** — reports/audits go in `.workspace/reports/{Category}/`, never repo root
+2. **Use `.workspace/`** for temporary files (reports are not committed)
+3. **Report naming** — `{CATEGORY}_{DESCRIPTOR}_{YYYYMMDD}.md` (category code matches the directory)
+4. **Keep PRI + LFI current** — committed reference systems (see below)
+5. **Validate before finishing** — lint, typecheck, test, build
+6. **Never commit secrets, API keys, or `.env` files**
+7. **No destructive commands without confirmation**
+8. **Read before editing** — validate context first
+
+## Project Reference Systems (PRI & LFI)
+
+Two committed reference systems keep structural and behavioral knowledge durable across
+sessions and agents:
+
+| System | Path | Answers |
+|--------|------|---------|
+| **PRI** | `.workspace/PRI/PROJECT_REFERENCE_INDEX.md` | *What exists, and where?* — directories, files, routes, modules, scripts, integrations |
+| **LFI** | `.workspace/LFI/` | *What happens, and how?* — `LOGIC_FLOW_INDEX.md`, `DIAGRAMS.md`, `COMPONENT_INTERACTIONS.md`, `ERROR_PATHS.md` |
+
+Both are committed — `.gitignore` carves `.workspace/PRI/` and `.workspace/LFI/` out of
+the `.workspace/` ignore rule. They describe the current state of the repository; they are
+not a changelog and not a substitute for MCP memory. Update them in the same task as the
+structural or behavioral change they describe.
 
 ## The Weave Pipeline
 

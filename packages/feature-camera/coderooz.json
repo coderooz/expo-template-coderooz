@@ -14,11 +14,13 @@
         "type": "plugin"
       }
     ],
-    "app-json": ["expo-image-picker"]
+    "app-json": [
+      "expo-image-picker"
+    ]
   },
   "dependencies": {
-    "expo-camera": "~16.1.0",
-    "expo-image-picker": "~16.1.0",
-    "expo-image-manipulator": "~13.1.0"
+    "expo-camera": "~57.0.6",
+    "expo-image-picker": "~57.0.20",
+    "expo-image-manipulator": "~57.0.21"
   }
 }

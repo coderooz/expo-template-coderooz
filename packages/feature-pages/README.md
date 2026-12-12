@@ -1,21 +1,27 @@
 # @coderooz/feature-pages
 
-Standard info screens for Coderooz Expo projects. Provides About, Licenses, Policies, and other common screens used in mobile apps.
+App identity configuration for Coderooz Expo projects. Adds the
+`EXPO_PUBLIC_APP_NAME` / `EXPO_PUBLIC_APP_VERSION` environment variables used
+by the template's built-in info screens.
+
+> **Note:** The standard info screens — **AboutScreen**, **LicensesScreen** and
+> **PoliciesScreen** — now ship with the **base template** at
+> `src/screens/pages/`, so every scaffolded app includes them by default.
+> This feature only adds the branding env vars.
 
 ## What's Included
 
-- **AboutScreen** — App version, build number, developer info with social links
-- **LicensesScreen** — Open-source license acknowledgments
-- **PoliciesScreen** — Privacy Policy, Terms of Service, EULA
+- `EXPO_PUBLIC_APP_NAME` — display name shown on the About and Settings screens
+- `EXPO_PUBLIC_APP_VERSION` — version override used when the native version is unavailable
 
 ## Usage
 
-Screens are placed at `@/screens/pages/`. Add them to your navigation:
+The screens are auto-registered in the App stack (`npm run nav:sync` or
+`npm start` keeps routes in sync — see `docs/navigation.md`). Reach them from
+the **Settings** screen, or navigate directly:
 
 ```tsx
-import { AboutScreen } from '@/screens/pages/AboutScreen';
-
-<Stack.Screen name="About" component={AboutScreen} />
+navigation.navigate('About');
 ```
 
 ## Install

@@ -19,6 +19,10 @@
 
 Feature packages are composable modules that can be added to any Coderooz project. Each is a `coderooz.json` manifest + `template/` directory. Dependencies declared in `requires` are pulled in automatically.
 
+> ⏳ **Availability:** The feature packages and the CLI that weaves them
+> (`npx @coderooz/cli add ...`) are **not yet published to npm**. Today they are
+> available inside this repository's monorepo (`packages/feature-*`).
+
 ### Auth (`@coderooz/feature-auth`)
 
 - Provider-agnostic authentication service
@@ -100,7 +104,12 @@ Feature packages are composable modules that can be added to any Coderooz projec
 
 ### Pages (`@coderooz/feature-pages`)
 
-- Standard info screens: About, Licenses, Policies, App Info
+- App identity env vars: `EXPO_PUBLIC_APP_NAME`, `EXPO_PUBLIC_APP_VERSION`
+
+> The standard info screens — **About**, **Licenses** and **Policies** — ship
+> with the base template (`src/screens/pages/`), so every scaffolded app
+> includes them. They are auto-registered in the App stack and linked from the
+> built-in **Settings** screen (see [Navigation](navigation.md)).
 
 ### SQLite (`@coderooz/feature-sqlite`)
 
@@ -109,6 +118,13 @@ Feature packages are composable modules that can be added to any Coderooz projec
 - Typed query execution (`executeQuery`, `executeRun`)
 - Seed data support for empty tables
 - `expo-sqlite` plugin auto-registered
+
+### PDF (`@coderooz/feature-pdf`)
+
+- PDF document generation from HTML / templates via `expo-print`
+- View-shot screen / component capture to PDF
+- Native file sharing flow with `expo-sharing`
+- Configurable environment flag (`EXPO_PUBLIC_PDF_ENABLED`)
 
 ## Feature Hook System
 
@@ -134,3 +150,8 @@ Each feature package includes a `coderooz.json` manifest that defines:
   }
 }
 ```
+
+> **Screens auto-register.** Any `src/screens/**/<Name>Screen.tsx` a feature copies is
+> picked up by `npm run nav:sync` automatically, so features rarely need the
+> `navigation` hook. It is reserved for advanced cases and is not applied by the weaver
+> today. See [Navigation](navigation.md).

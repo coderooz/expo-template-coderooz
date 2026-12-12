@@ -8,6 +8,6 @@
     }
   },
   "dependencies": {
-    "@expo/vector-icons": "^15.0.3"
+    "@expo/vector-icons": "^15.0.2"
   }
 }
