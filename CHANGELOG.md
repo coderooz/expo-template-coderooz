@@ -26,6 +26,13 @@
 * **feature-message:** return the `expo-sms` `SMSResponse` object directly (SDK 57 API shape)
 * **template:** TypeScript 6 fixes (no `baseUrl`, `./`-prefixed `paths`, `*.css` module declaration); `.nvmrc` bumped to Node 24; `app.json` version aligned to 1.2.0
 
+## [1.3.0](https://github.com/coderooz/expo-template-coderooz/compare/v1.2.0...v1.3.0) (2026-12-12)
+
+
+### Features
+
+* **api:** add feature-api package (13th composable feature) ([18d0a98](https://github.com/coderooz/expo-template-coderooz/commit/18d0a98553dff0f3e8e53b4667f0773a2f71f7e8))
+
 ## [1.2.0](https://github.com/coderooz/expo-template-coderooz/compare/v1.1.0...v1.2.0) (2026-08-02)
 
 
